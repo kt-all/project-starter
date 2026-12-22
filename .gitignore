@@ -11,6 +11,9 @@
 *.keystore
 *.sqlite*
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
 id_rsa
 id_ed25519
 credentials.json
