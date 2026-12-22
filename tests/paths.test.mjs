@@ -20,3 +20,10 @@ test('catches credential files, local data and generated dependencies', () => {
     assert.equal(needsReview(path), true, path);
   }
 });
+
+test('flags SQLite journals and write-ahead logs next to .db files', () => {
+  for (const path of ['test/data.db-wal', 'data.db-shm', 'cache.db-journal', 'DATA.DB-WAL']) {
+    assert.equal(needsReview(path), true, path);
+  }
+  assert.equal(needsReview('src/data.db.ts'), false);
+});
